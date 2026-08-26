@@ -8,6 +8,7 @@
     :root {
       --bg: #0b1020; --card: #131a2e; --line: #26304d;
       --text: #e6ebff; --muted: #8b95b8; --accent: #4f8cff; --ok: #35c47a;
+      --warn: #f5a524; --bad: #ff5c6c; --violet: #a78bfa;
     }
     * { box-sizing: border-box; }
     body {
@@ -15,22 +16,25 @@
       background: radial-gradient(1200px 600px at 20% -10%, #1a2a5a 0%, var(--bg) 60%);
       color: var(--text); min-height: 100vh;
     }
-    main { max-width: 960px; margin: 0 auto; padding: 56px 24px; }
+    main { max-width: 1000px; margin: 0 auto; padding: 56px 24px; }
+    nav { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+    nav a:hover { color: var(--text); border-color: var(--accent); }
     .badge {
       display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px;
       background: rgba(53,196,122,.15); color: var(--ok); border: 1px solid rgba(53,196,122,.4);
     }
     h1 { font-size: clamp(28px, 5vw, 44px); margin: 16px 0 8px; letter-spacing: -.02em; }
-    p.lead { color: var(--muted); font-size: 18px; margin: 0 0 40px; }
+    h2.section { font-size: 24px; margin: 56px 0 6px; letter-spacing: -.01em; }
+    p.lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; }
+    p.sub { color: var(--muted); margin: 0 0 20px; line-height: 1.5; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
-    }
-    .card h2 { margin: 0 0 6px; font-size: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
     .card .tag { color: var(--accent); font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
     .card p { color: var(--muted); margin: 10px 0 0; line-height: 1.5; font-size: 15px; }
     .live {
-      margin-top: 32px; padding: 22px; border-radius: 14px; border: 1px dashed var(--line);
+      margin-top: 24px; padding: 22px; border-radius: 14px; border: 1px dashed var(--line);
       display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between;
     }
     .live code { font-size: 20px; color: #fff; font-family: ui-monospace, Menlo, monospace; }
@@ -44,29 +48,79 @@
     td { padding: 6px 0; border-top: 1px solid var(--line); }
     td:first-child { font-family: ui-monospace, Menlo, monospace; color: var(--text); }
     td:last-child { text-align: right; color: var(--muted); }
-    footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+    footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+
+    /* Schéma */
+    .schema { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; overflow-x: auto; }
+    .schema svg { width: 100%; min-width: 720px; height: auto; display: block; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .schema text { fill: var(--text); font-size: 13px; }
+    .schema .t-muted { fill: var(--muted); font-size: 11.5px; }
+    .schema .t-mono { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; }
+    .schema .t-title { font-size: 14px; font-weight: 700; }
+    .schema .t-label { font-size: 11px; font-weight: 700; }
+    .schema .box { fill: #0f1629; stroke: var(--line); stroke-width: 1.2; rx: 10; }
+    .schema .zone { fill: rgba(79,140,255,.05); stroke: var(--line); stroke-dasharray: 5 4; rx: 14; }
+    .schema .z-docker { fill: rgba(245,165,36,.06); stroke: rgba(245,165,36,.5); }
+    .schema .z-git { fill: rgba(167,139,250,.06); stroke: rgba(167,139,250,.5); }
+    .schema .z-demo { fill: rgba(53,196,122,.05); stroke: rgba(53,196,122,.45); }
+    .schema .b-blue { stroke: var(--accent); }
+    .schema .b-green { stroke: var(--ok); }
+    .schema .b-orange { stroke: var(--warn); }
+    .schema .b-violet { stroke: var(--violet); }
+    .schema .arrow { fill: none; stroke: var(--accent); stroke-width: 2; marker-end: url(#ah-blue); }
+    .schema .arrow.orange { stroke: var(--warn); marker-end: url(#ah-orange); stroke-dasharray: 6 4; }
+    .schema .arrow.violet { stroke: var(--violet); marker-end: url(#ah-violet); stroke-dasharray: 6 4; }
+    .schema .pill { fill: var(--accent); }
+    .schema .pill.orange { fill: var(--warn); }
+    .schema .pill.violet { fill: var(--violet); }
+    .schema .pill-t { fill: #0b1020; font-size: 11px; font-weight: 800; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 16px; }
+    .step { display: flex; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .step .n {
+      flex: 0 0 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 800; color: #0b1020; background: var(--accent); font-size: 13px;
+    }
+    .step .n.o { background: var(--warn); } .step .n.v { background: var(--violet); }
+    .step b { display: block; margin-bottom: 3px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .step code { color: var(--text); font-size: 13px; }
+
+    /* Jeu */
+    .game { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .game .hud { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 14px; color: var(--muted); }
+    .game .hud b { color: var(--text); font-size: 18px; font-family: ui-monospace, Menlo, monospace; }
+    .game canvas { width: 100%; height: auto; display: block; border-radius: 10px; background: #0a0f1f; border: 1px solid var(--line); touch-action: none; }
+    .game .help { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+    .legend { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
   </style>
 </head>
 <body>
 <main>
+  <nav>
+    <a href="#archi">Comment ça marche</a>
+    <a href="#schema">Schéma</a>
+    <a href="#jeu">Mini-jeu</a>
+  </nav>
+
   <span class="badge">● En ligne</span>
   <h1>Page web déployée sur Kubernetes</h1>
   <p class="lead">Image Docker → Deployment (4 réplicas) → Service → Ingress NGINX → votre navigateur.</p>
 
-  <section class="grid">
+  <section class="grid" id="archi">
     <article class="card">
       <span class="tag">docker</span>
-      <h2>Image conteneur</h2>
-      <p>Cette page est copiée dans une image <code>nginx:alpine</code> via un Dockerfile, puis construite localement.</p>
+      <h3>Image conteneur</h3>
+      <p>Cette page est copiée dans une image <code>nginx:alpine</code> via un Dockerfile, puis construite localement (<code>k8s-demo-web</code>).</p>
     </article>
     <article class="card">
       <span class="tag">kubernetes</span>
-      <h2>Deployment &amp; Service</h2>
+      <h3>Deployment &amp; Service</h3>
       <p>Un Deployment lance 4 pods identiques ; un Service ClusterIP répartit le trafic entre eux.</p>
     </article>
     <article class="card">
       <span class="tag">ingress</span>
-      <h2>Ingress NGINX</h2>
+      <h3>Ingress NGINX</h3>
       <p>L’Ingress route le host <code>demo.localtest.me</code> vers le Service, sur le port 80.</p>
     </article>
   </section>
@@ -80,9 +134,209 @@
     <table id="hits" aria-label="Répartition des requêtes"></table>
   </section>
 
+  <!-- ===================== SCHÉMA ===================== -->
+  <h2 class="section" id="schema">Schéma détaillé de l’environnement</h2>
+  <p class="sub">Trois circuits : en <span style="color:var(--accent)">bleu</span> le chemin d’une requête HTTP (1 → 5),
+    en <span style="color:var(--warn)">orange</span> la fabrication de l’image Docker (A → B),
+    en <span style="color:var(--violet)">violet</span> la boucle GitOps qui déploie les manifests (C → E).</p>
+
+  <div class="schema">
+    <svg viewBox="0 0 960 660" role="img" aria-label="Schéma de l'architecture Docker, Kubernetes, Ingress et ArgoCD">
+      <defs>
+        <marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#4f8cff"/></marker>
+        <marker id="ah-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#f5a524"/></marker>
+        <marker id="ah-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker>
+      </defs>
+
+      <!-- Mac -->
+      <rect class="zone" x="10" y="10" width="940" height="640"/>
+      <text class="t-title" x="24" y="32">💻 Ton Mac (macOS)</text>
+
+      <!-- Navigateur -->
+      <rect class="box b-blue" x="30" y="70" width="180" height="84"/>
+      <text class="t-title" x="44" y="94">Navigateur</text>
+      <text class="t-mono" x="44" y="114">http://demo.localtest.me</text>
+      <text class="t-muted" x="44" y="132">DNS public localtest.me</text>
+      <text class="t-muted" x="44" y="146">→ résout vers 127.0.0.1</text>
+
+      <!-- VM Colima -->
+      <rect class="zone" x="240" y="52" width="700" height="338"/>
+      <text class="t-title" x="254" y="74">🖥 VM Colima · k3s (Kubernetes v1.35, 1 nœud)</text>
+
+      <!-- ingress-nginx -->
+      <rect class="box b-blue" x="262" y="96" width="170" height="92"/>
+      <text class="t-title" x="276" y="119">ingress-nginx</text>
+      <text class="t-muted" x="276" y="137">controller (Helm)</text>
+      <text class="t-mono" x="276" y="153">ns ingress-nginx</text>
+      <text class="t-muted" x="276" y="171">écoute :80 / :443 sur la VM</text>
+
+      <!-- namespace demo -->
+      <rect class="zone z-demo" x="452" y="90" width="474" height="290"/>
+      <text class="t-title" x="466" y="112" style="fill:#35c47a">namespace demo</text>
+
+      <rect class="box b-green" x="470" y="126" width="180" height="68"/>
+      <text class="t-title" x="484" y="148">Ingress « web »</text>
+      <text class="t-mono" x="484" y="166">host: demo.localtest.me</text>
+      <text class="t-mono" x="484" y="182">path: /  →  svc web:80</text>
+
+      <rect class="box b-green" x="716" y="126" width="192" height="68"/>
+      <text class="t-title" x="730" y="148">Service « web »</text>
+      <text class="t-mono" x="730" y="166">ClusterIP 10.43.x.x :80</text>
+      <text class="t-mono" x="730" y="182">selector app=web</text>
+
+      <!-- Deployment -->
+      <rect class="box" x="470" y="226" width="438" height="138" style="stroke-dasharray:4 3"/>
+      <text class="t-label" x="484" y="246" style="fill:#8b95b8">DEPLOYMENT « web » · replicas: 4 · rolling update</text>
+      <g id="pods">
+        <rect class="box b-green" x="484" y="258" width="98" height="90"/>
+        <rect class="box b-green" x="590" y="258" width="98" height="90"/>
+        <rect class="box b-green" x="696" y="258" width="98" height="90"/>
+        <rect class="box b-green" x="802" y="258" width="98" height="90"/>
+      </g>
+      <g class="t-mono">
+        <text x="494" y="276">Pod web-…1</text><text x="600" y="276">Pod web-…2</text>
+        <text x="706" y="276">Pod web-…3</text><text x="812" y="276">Pod web-…4</text>
+      </g>
+      <g class="t-muted">
+        <text x="494" y="294">conteneur nginx</text><text x="600" y="294">conteneur nginx</text>
+        <text x="706" y="294">conteneur nginx</text><text x="812" y="294">conteneur nginx</text>
+        <text x="494" y="310">:80 · /healthz</text><text x="600" y="310">:80 · /healthz</text>
+        <text x="706" y="310">:80 · /healthz</text><text x="812" y="310">:80 · /healthz</text>
+        <text x="494" y="326">16–64 Mi RAM</text><text x="600" y="326">16–64 Mi RAM</text>
+        <text x="706" y="326">16–64 Mi RAM</text><text x="812" y="326">16–64 Mi RAM</text>
+        <text x="494" y="342">probes ✓</text><text x="600" y="342">probes ✓</text>
+        <text x="706" y="342">probes ✓</text><text x="812" y="342">probes ✓</text>
+      </g>
+
+      <!-- Flux bleu -->
+      <path class="arrow" d="M210,112 L262,112"/>
+      <circle class="pill" cx="236" cy="98" r="9"/><text class="pill-t" x="232.5" y="102">1</text>
+
+      <path class="arrow" d="M432,142 L470,150"/>
+      <circle class="pill" cx="451" cy="132" r="9"/><text class="pill-t" x="447.5" y="136">2</text>
+
+      <path class="arrow" d="M650,160 L716,160"/>
+      <circle class="pill" cx="683" cy="146" r="9"/><text class="pill-t" x="679.5" y="150">3</text>
+
+      <path class="arrow" d="M812,194 C812,226 533,222 533,258"/>
+      <path class="arrow" d="M812,194 C812,226 639,222 639,258"/>
+      <path class="arrow" d="M812,194 C812,226 745,222 745,258"/>
+      <path class="arrow" d="M812,194 L851,258"/>
+      <circle class="pill" cx="690" cy="216" r="9"/><text class="pill-t" x="686.5" y="220">4</text>
+      <text class="t-muted" x="705" y="220">répartition round-robin</text>
+
+      <!-- Docker zone -->
+      <rect class="zone z-docker" x="30" y="420" width="410" height="212"/>
+      <text class="t-title" x="44" y="442" style="fill:#f5a524">🐳 Docker — fabrication de l’image</text>
+
+      <rect class="box b-orange" x="44" y="458" width="120" height="66"/>
+      <text class="t-title" x="56" y="480">web/</text>
+      <text class="t-mono" x="56" y="497">site/index.html</text>
+      <text class="t-mono" x="56" y="512">nginx/default.conf</text>
+
+      <rect class="box b-orange" x="192" y="458" width="110" height="66"/>
+      <text class="t-title" x="204" y="480">Dockerfile</text>
+      <text class="t-mono" x="204" y="497">FROM nginx:alpine</text>
+      <text class="t-mono" x="204" y="512">COPY site/ conf</text>
+
+      <rect class="box b-orange" x="326" y="458" width="104" height="66"/>
+      <text class="t-title" x="338" y="480">Image</text>
+      <text class="t-mono" x="338" y="497">k8s-demo-web</text>
+      <text class="t-mono" x="338" y="512">:1.1.0</text>
+
+      <path class="arrow orange" d="M164,491 L192,491"/>
+      <path class="arrow orange" d="M302,491 L326,491"/>
+      <circle class="pill orange" cx="178" cy="475" r="9"/><text class="pill-t" x="174" y="479">A</text>
+      <circle class="pill orange" cx="314" cy="475" r="9"/><text class="pill-t" x="310" y="479">B</text>
+
+      <text class="t-muted" x="44" y="556">docker build -t k8s-demo-web:1.1.0 web</text>
+      <text class="t-muted" x="44" y="574">Le daemon Docker tourne dans la VM Colima et il est</text>
+      <text class="t-muted" x="44" y="590">partagé avec k3s : l’image est visible par les pods</text>
+      <text class="t-muted" x="44" y="606">sans registre (imagePullPolicy: IfNotPresent).</text>
+
+      <!-- image → pods -->
+      <path class="arrow orange" d="M430,470 C450,440 450,405 484,380 L484,348"/>
+      <text class="t-muted" x="446" y="418" style="fill:#f5a524">image utilisée par les pods</text>
+
+      <!-- GitOps zone -->
+      <rect class="zone z-git" x="470" y="420" width="470" height="212"/>
+      <text class="t-title" x="484" y="442" style="fill:#a78bfa">🔁 GitOps — déploiement automatique</text>
+
+      <rect class="box b-violet" x="484" y="458" width="190" height="80"/>
+      <text class="t-title" x="496" y="480">GitHub</text>
+      <text class="t-mono" x="496" y="497">Elevenprocess/</text>
+      <text class="t-mono" x="496" y="512">k8s-nginx-argocd</text>
+      <text class="t-muted" x="496" y="529">branche main · dossier manifests/</text>
+
+      <rect class="box b-violet" x="726" y="458" width="200" height="80"/>
+      <text class="t-title" x="738" y="480">ArgoCD</text>
+      <text class="t-mono" x="738" y="497">ns argocd · app nginx-demo</text>
+      <text class="t-muted" x="738" y="513">sync auto · prune · selfHeal</text>
+      <text class="t-muted" x="738" y="529">compare Git ↔ cluster (3 min)</text>
+
+      <path class="arrow violet" d="M674,498 L726,498"/>
+      <circle class="pill violet" cx="700" cy="482" r="9"/><text class="pill-t" x="696" y="486">D</text>
+      <circle class="pill violet" cx="470" cy="482" r="9"/><text class="pill-t" x="466" y="486">C</text>
+
+      <!-- ArgoCD → namespace demo -->
+      <path class="arrow violet" d="M826,458 L826,382"/>
+      <circle class="pill violet" cx="845" cy="420" r="9"/><text class="pill-t" x="841" y="424">E</text>
+      <text class="t-muted" x="858" y="424" style="fill:#a78bfa">kubectl apply</text>
+
+      <text class="t-muted" x="484" y="566">git push → ArgoCD détecte un écart → crée / met à jour</text>
+      <text class="t-muted" x="484" y="582">Deployment, Service, Ingress dans le namespace demo.</text>
+      <text class="t-muted" x="484" y="598">Si quelqu’un modifie le cluster à la main, selfHeal</text>
+      <text class="t-muted" x="484" y="614">remet l’état décrit dans Git (Git = source de vérité).</text>
+
+      <!-- réponse -->
+      <text class="t-muted" x="30" y="190">⑤ La réponse HTML revient par le même</text>
+      <text class="t-muted" x="30" y="206">chemin, avec l’en-tête X-Pod = nom du pod.</text>
+    </svg>
+  </div>
+
+  <div class="steps">
+    <div class="step"><span class="n">1</span><div><b>Résolution DNS &amp; requête</b>
+      <p>Le navigateur demande <code>demo.localtest.me</code>. Ce domaine public répond toujours <code>127.0.0.1</code>, donc la requête part vers le port 80 du Mac, que Colima redirige vers la VM.</p></div></div>
+    <div class="step"><span class="n">2</span><div><b>Ingress controller</b>
+      <p><code>ingress-nginx</code> est le seul point d’entrée HTTP du cluster. Il lit toutes les ressources <code>Ingress</code> et génère sa config NGINX : ici « host demo.localtest.me → Service web ».</p></div></div>
+    <div class="step"><span class="n">3</span><div><b>Service ClusterIP</b>
+      <p>Le Service <code>web</code> a une IP virtuelle stable. Il suit en continu les pods portant le label <code>app=web</code> qui passent leur readiness probe (<code>/healthz</code>).</p></div></div>
+    <div class="step"><span class="n">4</span><div><b>Répartition sur les 4 pods</b>
+      <p>Chaque requête est envoyée à l’un des pods (round-robin). Le bloc « servi par le pod » en haut de page montre cette alternance en direct via <code>/api/info</code>.</p></div></div>
+    <div class="step"><span class="n">5</span><div><b>Réponse</b>
+      <p>Le conteneur NGINX du pod renvoie <code>index.html</code>. Si un pod meurt, le Deployment en recrée un automatiquement et le Service cesse de lui envoyer du trafic entre-temps.</p></div></div>
+    <div class="step"><span class="n o">A·B</span><div><b>Docker : du code à l’image</b>
+      <p>Le <code>Dockerfile</code> part de <code>nginx:1.29-alpine</code>, copie la page et la config. <code>docker build</code> produit l’image <code>k8s-demo-web:1.1.0</code>, immuable et versionnée par tag.</p></div></div>
+    <div class="step"><span class="n v">C·D</span><div><b>Git = source de vérité</b>
+      <p>Les fichiers YAML de <code>manifests/</code> décrivent l’état voulu. ArgoCD compare Git et le cluster toutes les 3 minutes (ou sur refresh manuel).</p></div></div>
+    <div class="step"><span class="n v">E</span><div><b>ArgoCD applique</b>
+      <p>À chaque écart, ArgoCD applique les manifests dans <code>demo</code> : <em>prune</em> supprime ce qui n’est plus dans Git, <em>selfHeal</em> annule les modifications manuelles.</p></div></div>
+  </div>
+
+  <!-- ===================== JEU ===================== -->
+  <h2 class="section" id="jeu">Mini-jeu : Ingress Catcher</h2>
+  <p class="sub">Tu es l’Ingress. Attrape les <span class="legend"><span class="dot" style="background:var(--accent)"></span>requêtes</span>
+    pour les router vers les pods, évite les <span class="legend"><span class="dot" style="background:var(--bad)"></span>bugs</span>.
+    3 requêtes manquées ou 1 bug = fin de partie. Ça accélère !</p>
+  <div class="game">
+    <div class="hud">
+      <span>Score <b id="g-score">0</b></span>
+      <span>Record <b id="g-best">0</b></span>
+      <span>Vies <b id="g-lives">♥♥♥</b></span>
+      <button id="g-start">Jouer</button>
+    </div>
+    <canvas id="g-canvas" width="900" height="320"></canvas>
+    <p class="help">Clavier ← → · souris · tactile. Espace ou bouton pour (re)lancer.</p>
+  </div>
+
   <footer>Déployé via GitOps (ArgoCD) depuis le dépôt <code>Elevenprocess/k8s-nginx-argocd</code>.</footer>
 </main>
+
 <script>
+  /* ---------- Répartition live ---------- */
   const counts = {};
   async function ping() {
     try {
@@ -99,6 +353,123 @@
   }
   document.getElementById('refresh').addEventListener('click', ping);
   ping();
+
+  /* ---------- Mini-jeu : Ingress Catcher ---------- */
+  (function () {
+    const cv = document.getElementById('g-canvas'), ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    const $score = document.getElementById('g-score'), $best = document.getElementById('g-best'),
+          $lives = document.getElementById('g-lives'), $start = document.getElementById('g-start');
+    const PODS = 4, PAD_W = 110, PAD_H = 16;
+    let best = 0;
+    try { best = +localStorage.getItem('ingress-catcher-best') || 0; } catch (e) {}
+    $best.textContent = best;
+
+    let state = 'idle', score, lives, items, padX, speed, spawnT, last, flash;
+
+    function reset() {
+      score = 0; lives = 3; items = []; padX = W / 2; speed = 1; spawnT = 0; flash = 0;
+      $score.textContent = 0; $lives.textContent = '♥♥♥';
+    }
+    function start() { reset(); state = 'play'; last = performance.now(); requestAnimationFrame(loop); }
+    function end() {
+      state = 'over';
+      if (score > best) { best = score; $best.textContent = best; try { localStorage.setItem('ingress-catcher-best', best); } catch (e) {} }
+      draw();
+    }
+
+    function spawn() {
+      const bug = Math.random() < 0.22;
+      items.push({ x: 30 + Math.random() * (W - 60), y: -12, r: bug ? 11 : 9, bug, vy: (110 + Math.random() * 60) * speed });
+    }
+
+    function loop(t) {
+      if (state !== 'play') return;
+      const dt = Math.min(0.05, (t - last) / 1000); last = t;
+      speed += dt * 0.025;
+      spawnT -= dt;
+      if (spawnT <= 0) { spawn(); spawnT = Math.max(0.35, 1.1 / speed); }
+      for (const it of items) it.y += it.vy * dt;
+      const padY = H - 40;
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        const hit = it.y + it.r >= padY && it.y - it.r <= padY + PAD_H && Math.abs(it.x - padX) <= PAD_W / 2 + it.r;
+        if (hit) {
+          items.splice(i, 1);
+          if (it.bug) { lives = 0; flash = 1; } else { score++; $score.textContent = score; it.pod = Math.floor(Math.random() * PODS); }
+        } else if (it.y - it.r > H) {
+          items.splice(i, 1);
+          if (!it.bug) { lives--; flash = 0.6; }
+        }
+      }
+      $lives.textContent = '♥'.repeat(Math.max(0, lives)) || '—';
+      if (lives <= 0) return end();
+      flash = Math.max(0, flash - dt * 2);
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      // pods en bas
+      const pw = W / PODS;
+      for (let i = 0; i < PODS; i++) {
+        ctx.fillStyle = '#131a2e'; ctx.strokeStyle = '#35c47a';
+        ctx.beginPath(); ctx.roundRect(i * pw + 14, H - 18, pw - 28, 14, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#8b95b8'; ctx.font = '11px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center';
+        ctx.fillText('pod web-' + (i + 1), i * pw + pw / 2, H - 7);
+      }
+      // paddle (Ingress)
+      const padY = H - 40;
+      ctx.fillStyle = '#4f8cff';
+      ctx.beginPath(); ctx.roundRect(padX - PAD_W / 2, padY, PAD_W, PAD_H, 8); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('INGRESS', padX, padY + 12);
+      // items
+      for (const it of items) {
+        ctx.beginPath(); ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+        ctx.fillStyle = it.bug ? '#ff5c6c' : '#4f8cff'; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '10px sans-serif';
+        ctx.fillText(it.bug ? '✕' : 'req', it.x, it.y + 3.5);
+      }
+      if (flash > 0) { ctx.fillStyle = `rgba(255,92,108,${flash * 0.25})`; ctx.fillRect(0, 0, W, H); }
+      if (state !== 'play') {
+        ctx.fillStyle = 'rgba(11,16,32,.75)'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#e6ebff'; ctx.textAlign = 'center';
+        ctx.font = 'bold 28px sans-serif';
+        ctx.fillText(state === 'over' ? 'Fin de partie — ' + score + ' requête' + (score > 1 ? 's' : '') + ' routée' + (score > 1 ? 's' : '') : 'Ingress Catcher', W / 2, H / 2 - 10);
+        ctx.font = '15px sans-serif'; ctx.fillStyle = '#8b95b8';
+        ctx.fillText('Appuie sur Espace ou clique sur « Jouer »', W / 2, H / 2 + 22);
+      }
+    }
+
+    // contrôles
+    const keys = {};
+    addEventListener('keydown', e => {
+      if (e.code === 'Space' && state !== 'play') { e.preventDefault(); start(); }
+      if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { keys[e.code] = true; e.preventDefault(); }
+    });
+    addEventListener('keyup', e => { keys[e.code] = false; });
+    (function keyLoop() {
+      if (state === 'play') {
+        if (keys.ArrowLeft) padX -= 7;
+        if (keys.ArrowRight) padX += 7;
+        padX = Math.max(PAD_W / 2, Math.min(W - PAD_W / 2, padX));
+      }
+      requestAnimationFrame(keyLoop);
+    })();
+    function pointer(e) {
+      const rect = cv.getBoundingClientRect();
+      const x = ((e.touches ? e.touches[0].clientX : e.clientX) - rect.left) * (W / rect.width);
+      padX = Math.max(PAD_W / 2, Math.min(W - PAD_W / 2, x));
+    }
+    cv.addEventListener('mousemove', pointer);
+    cv.addEventListener('touchmove', e => { pointer(e); e.preventDefault(); }, { passive: false });
+    cv.addEventListener('click', () => { if (state !== 'play') start(); });
+    $start.addEventListener('click', start);
+
+    reset(); draw();
+  })();
 </script>
 </body>
 </html>

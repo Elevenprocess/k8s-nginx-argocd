@@ -13,7 +13,7 @@ et exposée par un **Ingress** NGINX, le tout synchronisé par ArgoCD (GitOps).
 ## 1. Construire l'image Docker
 
 ```sh
-make build            # docker build -t k8s-demo-web:1.0.0 web
+make build            # docker build -t k8s-demo-web:1.1.0 web
 make run              # test rapide : http://localhost:8081
 ```
 

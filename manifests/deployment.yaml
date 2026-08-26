@@ -18,7 +18,7 @@ spec:
         - name: web
           # Image construite localement depuis web/Dockerfile (voir README, `make build`).
           # Avec Colima (runtime docker), k3s voit directement les images Docker locales.
-          image: k8s-demo-web:1.0.0
+          image: k8s-demo-web:1.1.0
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

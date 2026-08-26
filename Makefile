@@ -1,5 +1,5 @@
 IMAGE ?= k8s-demo-web
-TAG   ?= 1.0.0
+TAG   ?= 1.1.0
 
 build:            ## Construit l'image Docker de la page web
 	docker build -t $(IMAGE):$(TAG) web
