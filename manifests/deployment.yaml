@@ -1,24 +1,28 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx
+  name: web
   labels:
-    app: nginx
+    app: web
 spec:
   replicas: 4
   selector:
     matchLabels:
-      app: nginx
+      app: web
   template:
     metadata:
       labels:
-        app: nginx
+        app: web
     spec:
       containers:
-        - name: nginx
-          image: nginx:1.29-alpine
+        - name: web
+          # Image construite localement depuis web/Dockerfile (voir README, `make build`).
+          # Avec Colima (runtime docker), k3s voit directement les images Docker locales.
+          image: k8s-demo-web:1.0.0
+          imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 80
+            - name: http
+              containerPort: 80
           resources:
             requests:
               cpu: 10m
@@ -27,7 +31,13 @@ spec:
               memory: 64Mi
           readinessProbe:
             httpGet:
-              path: /
-              port: 80
+              path: /healthz
+              port: http
             initialDelaySeconds: 2
             periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10

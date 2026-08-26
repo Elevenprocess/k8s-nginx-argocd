@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Démo Docker · Kubernetes · Ingress</title>
+  <style>
+    :root {
+      --bg: #0b1020; --card: #131a2e; --line: #26304d;
+      --text: #e6ebff; --muted: #8b95b8; --accent: #4f8cff; --ok: #35c47a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, #1a2a5a 0%, var(--bg) 60%);
+      color: var(--text); min-height: 100vh;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 56px 24px; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px;
+      background: rgba(53,196,122,.15); color: var(--ok); border: 1px solid rgba(53,196,122,.4);
+    }
+    h1 { font-size: clamp(28px, 5vw, 44px); margin: 16px 0 8px; letter-spacing: -.02em; }
+    p.lead { color: var(--muted); font-size: 18px; margin: 0 0 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 18px; }
+    .card .tag { color: var(--accent); font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+    .card p { color: var(--muted); margin: 10px 0 0; line-height: 1.5; font-size: 15px; }
+    .live {
+      margin-top: 32px; padding: 22px; border-radius: 14px; border: 1px dashed var(--line);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between;
+    }
+    .live code { font-size: 20px; color: #fff; font-family: ui-monospace, Menlo, monospace; }
+    .live small { color: var(--muted); display: block; margin-bottom: 6px; }
+    button {
+      background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 12px 18px;
+      font-size: 15px; cursor: pointer; font-weight: 600;
+    }
+    button:hover { filter: brightness(1.1); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    td { padding: 6px 0; border-top: 1px solid var(--line); }
+    td:first-child { font-family: ui-monospace, Menlo, monospace; color: var(--text); }
+    td:last-child { text-align: right; color: var(--muted); }
+    footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <span class="badge">● En ligne</span>
+  <h1>Page web déployée sur Kubernetes</h1>
+  <p class="lead">Image Docker → Deployment (4 réplicas) → Service → Ingress NGINX → votre navigateur.</p>
+
+  <section class="grid">
+    <article class="card">
+      <span class="tag">docker</span>
+      <h2>Image conteneur</h2>
+      <p>Cette page est copiée dans une image <code>nginx:alpine</code> via un Dockerfile, puis construite localement.</p>
+    </article>
+    <article class="card">
+      <span class="tag">kubernetes</span>
+      <h2>Deployment &amp; Service</h2>
+      <p>Un Deployment lance 4 pods identiques ; un Service ClusterIP répartit le trafic entre eux.</p>
+    </article>
+    <article class="card">
+      <span class="tag">ingress</span>
+      <h2>Ingress NGINX</h2>
+      <p>L’Ingress route le host <code>demo.localtest.me</code> vers le Service, sur le port 80.</p>
+    </article>
+  </section>
+
+  <section class="live">
+    <div>
+      <small>Cette requête a été servie par le pod</small>
+      <code id="pod">…</code>
+    </div>
+    <button id="refresh">Rafraîchir</button>
+    <table id="hits" aria-label="Répartition des requêtes"></table>
+  </section>
+
+  <footer>Déployé via GitOps (ArgoCD) depuis le dépôt <code>Elevenprocess/k8s-nginx-argocd</code>.</footer>
+</main>
+<script>
+  const counts = {};
+  async function ping() {
+    try {
+      const r = await fetch('/api/info', { cache: 'no-store' });
+      const { pod } = await r.json();
+      document.getElementById('pod').textContent = pod;
+      counts[pod] = (counts[pod] || 0) + 1;
+      document.getElementById('hits').innerHTML = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([p, n]) => `<tr><td>${p}</td><td>${n} requête${n > 1 ? 's' : ''}</td></tr>`).join('');
+    } catch (e) {
+      document.getElementById('pod').textContent = 'indisponible';
+    }
+  }
+  document.getElementById('refresh').addEventListener('click', ping);
+  ping();
+</script>
+</body>
+</html>
